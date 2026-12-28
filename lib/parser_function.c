@@ -344,6 +344,10 @@ FunctionParserInit(FunctionParser *self, Checker *checker, const char *infile, T
 #endif
 	}
 
+#if PG_VERSION_NUM >= 190000
+	TupleDescFinalize(self->desc);
+#endif
+
 	self->estate = CreateExecutorState();
 	self->econtext = GetPerTupleExprContext(self->estate);
 	self->rsinfo.type = T_ReturnSetInfo;

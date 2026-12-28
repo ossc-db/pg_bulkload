@@ -128,6 +128,10 @@ BinaryWriterInit(BinaryWriter *self)
 			need_check = true;
 	}
 
+#if PG_VERSION_NUM >= 190000
+	TupleDescFinalize(tupdesc);			/* ← ここに追加 */
+#endif
+
 	self->base.desc = tupdesc;
 
 	self->base.tchecker = CreateTupleChecker(tupdesc);

@@ -6,6 +6,10 @@
 
 #include "pg_bulkload.h"
 
+#if PG_VERSION_NUM >= 190000
+typedef char *Item;
+#endif
+
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -604,7 +608,11 @@ flush_pages(DirectWriter *loader)
 			for (j = 0; j < flush_num; j++)
 			{
 				contained_page = GetTargetPage(loader, i + j);
+#if PG_VERSION_NUM >= 190000
+				PageSetChecksum(contained_page, LS_TOTAL_CNT(ls) + j);
+#else
 				PageSetChecksumInplace(contained_page, LS_TOTAL_CNT(ls) + j);
+#endif
 			}
 		}	
 #endif

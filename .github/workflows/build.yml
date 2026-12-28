@@ -15,14 +15,14 @@ jobs:
     strategy:
       matrix:
         PGVERSION:                # TODO: build with master branch
+          - "19"
           - "18"
           - "17"
           - "16"
           - "15"
-          - "14"
 
     env:
-      CACHE_VERSION: 20251204  # to identify cache version
+      CACHE_VERSION: 20261228  # to identify cache version
 
     steps:
     - name: cat version

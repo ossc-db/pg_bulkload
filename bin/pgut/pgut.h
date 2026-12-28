@@ -24,6 +24,10 @@
 #include "pqexpbuffer.h"
 #include "utils/elog.h"
 
+#if PG_VERSION_NUM >= 190000
+typedef uint64_t Datum;
+#endif
+
 #define INFINITE_STR		"INFINITE"
 
 typedef enum YesNo
