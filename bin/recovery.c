@@ -596,7 +596,11 @@ IsPageCreatedByLoader(Page page)
 	if (!PageHeaderIsValid(page))
 		return true;
 
+#if PG_VERSION_NUM >= 190000
+	if (PageGetLSN((Page) targetBlock) == InvalidXLogRecPtr)
+#else
 	if (targetBlock->pd_lsn.xlogid == 0 && targetBlock->pd_lsn.xrecoff == 0)
+#endif
 		return true;
 	else
 		return false;

@@ -14,6 +14,7 @@
  *	by errors in the previous loading.
  */
 #include "common.h"
+#include "postgres_fe.h" 
 #include "pgut/pgut-fe.h"
 #include "pgut/pgut-list.h"
 
@@ -26,6 +27,7 @@ const char *PROGRAM_ISSUES	= "http://github.com/ossc-db/pg_bulkload/issues";
  */
 
 /** @brief Database cluster directory. */
+extern char *DataDir;
 char *DataDir = NULL;
 
 /** @Flag do recovery, or bulkload */

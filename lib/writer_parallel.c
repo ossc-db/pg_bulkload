@@ -32,6 +32,10 @@
 #include "writer.h"
 #include "pg_strutil.h"
 
+#if PG_VERSION_NUM >= 190000
+#include "utils/lsyscache.h"
+#endif
+
 #define DEFAULT_BUFFER_SIZE		(16 * 1024 * 1024)	/* 16MB */
 #define DEFAULT_TIMEOUT_MSEC	100	/* 100ms */
 
