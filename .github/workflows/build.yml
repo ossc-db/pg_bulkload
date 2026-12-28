@@ -53,8 +53,9 @@ jobs:
       shell: bash -xe {0}
       run: |
         # https://www.postgresql.org/download/linux/ubuntu/
-        sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
-        wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+        sudo install -d /usr/share/postgresql-common/pgdg
+        sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+        sudo sh -c 'echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" > /etc/apt/sources.list.d/pgdg.list'
         sudo apt-get update
         sudo apt-get -y install           \
           build-essential                 \
@@ -70,11 +71,12 @@ jobs:
           postgresql-${{ env.PGVERSION }} \
           postgresql-server-dev-${{ env.PGVERSION }}
 
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
 
     - name: make  # only check if build is success. The tests are skipped because another workflow does so.
       shell: bash -xe {0}
       run: |
+        set -o pipefail
         LOGFILE=~/make.log
         make 2>&1 | tee $LOGFILE
 
